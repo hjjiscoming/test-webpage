@@ -3,97 +3,299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>测试网页</title>
+    <title>燃气人的人格测试</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            color: #fff;
         }
-
-        .container {
-            background: white;
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 100%;
-            text-align: center;
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; padding: 40px 20px; }
+        .header h1 {
             font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #f39c12, #e74c3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-
-        p {
-            color: #666;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 14px 32px;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        .counter {
-            margin-top: 30px;
-            padding: 20px;
-            background: #f5f5f5;
-            border-radius: 8px;
-        }
-
-        .counter-value {
-            font-size: 3rem;
-            font-weight: bold;
-            color: #667eea;
-        }
+        .header p { color: #aaa; font-size: 0.95rem; }
+        .progress-bar { background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(90deg, #f39c12, #e74c3c); height: 100%; border-radius: 10px; transition: width 0.3s; }
+        .question-card { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 30px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); display: none; }
+        .question-card.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .question-number { font-size: 0.85rem; color: #f39c12; margin-bottom: 8px; }
+        .question-title { font-size: 1.15rem; margin-bottom: 25px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; cursor: pointer; transition: all 0.2s; }
+        .option:hover { background: rgba(255,255,255,0.1); border-color: rgba(243,156,18,0.5); }
+        .option.selected { background: rgba(243,156,18,0.15); border-color: #f39c12; }
+        .result-card { display: none; text-align: center; padding: 40px 30px; }
+        .result-card.active { display: block; animation: fadeIn 0.5s ease; }
+        .result-icon { font-size: 4rem; margin-bottom: 20px; }
+        .result-title { font-size: 1.8rem; margin-bottom: 15px; background: linear-gradient(90deg, #f39c12, #e74c3c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .result-desc { font-size: 1rem; line-height: 1.8; color: #ccc; margin-bottom: 30px; }
+        .result-score { font-size: 1.2rem; color: #f39c12; margin-bottom: 30px; }
+        .btn { background: linear-gradient(90deg, #f39c12, #e74c3c); color: white; border: none; padding: 14px 40px; font-size: 16px; border-radius: 30px; cursor: pointer; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(243,156,18,0.3); }
+        .footer { text-align: center; padding: 30px; color: #666; font-size: 0.85rem; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>欢迎来到测试网页</h1>
-        <p>这是一个简单的测试网页，包含了基本的 HTML、CSS 和 JavaScript 功能演示。</p>
-        <button class="btn" onclick="incrementCounter()">点击计数</button>
-        <div class="counter">
-            <div class="counter-value" id="counter">0</div>
+        <div class="header">
+            <h1>燃气人的人格测试</h1>
+            <p>发现你在燃气团队中的独特角色</p>
         </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+        <div id="q0" class="question-card active">
+            <div class="question-number">第 1 题 / 共 15 题 · 应急特质</div>
+            <h3 class="question-title">遇到突发燃气抢修任务，你的第一反应是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(0, 1)">立刻出发，隐患不除不踏实</div>
+                <div class="option" onclick="selectOption(0, 2)">冷静配合，按流程稳妥处理</div>
+                <div class="option" onclick="selectOption(0, 3)">毫无怨言，随时待命顶上去</div>
+            </div>
+        </div>
+
+        <div id="q1" class="question-card">
+            <div class="question-number">第 2 题 / 共 15 题 · 能力特质</div>
+            <h3 class="question-title">入户安检时，你最擅长的是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(1, 1)">快速排查隐患，细节一眼看透</div>
+                <div class="option" onclick="selectOption(1, 2)">耐心沟通，让用户安心配合</div>
+                <div class="option" onclick="selectOption(1, 3)">熟练操作，全程高效不拖沓</div>
+            </div>
+        </div>
+
+        <div id="q2" class="question-card">
+            <div class="question-number">第 3 题 / 共 15 题 · 心态特质</div>
+            <h3 class="question-title">工作中被用户不理解时，你会？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(2, 1)">心态平稳，耐心解释不生气</div>
+                <div class="option" onclick="selectOption(2, 2)">自嘲化解，笑着继续服务</div>
+                <div class="option" onclick="selectOption(2, 3)">专注安全，不被情绪影响</div>
+            </div>
+        </div>
+
+        <div id="q3" class="question-card">
+            <div class="question-number">第 4 题 / 共 15 题 · 行为特质</div>
+            <h3 class="question-title">对于额外的工作任务，你的态度是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(3, 1)">主动承接，多做一点更安心</div>
+                <div class="option" onclick="selectOption(3, 2)">服从安排，认真完成不推诿</div>
+                <div class="option" onclick="selectOption(3, 3)">专注本职，做好分内就足够</div>
+            </div>
+        </div>
+
+        <div id="q4" class="question-card">
+            <div class="question-number">第 5 题 / 共 15 题 · 场景特质</div>
+            <h3 class="question-title">你的工作场景更多是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(4, 1)">户外巡线，走遍辖区每段管道</div>
+                <div class="option" onclick="selectOption(4, 2)">室内值守，幕后保障平稳运行</div>
+                <div class="option" onclick="selectOption(4, 3)">昼夜交替，深夜守护燃气安全</div>
+            </div>
+        </div>
+
+        <div id="q5" class="question-card">
+            <div class="question-number">第 6 题 / 共 15 题 · 人际特质</div>
+            <h3 class="question-title">同事对你的评价最可能是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(5, 1)">踏实靠谱，有活总能放心交</div>
+                <div class="option" onclick="selectOption(5, 2)">乐观开朗，团队里的气氛组</div>
+                <div class="option" onclick="selectOption(5, 3)">低调务实，默默做事不张扬</div>
+            </div>
+        </div>
+
+        <div id="q6" class="question-card">
+            <div class="question-number">第 7 题 / 共 15 题 · 成长特质</div>
+            <h3 class="question-title">工作之余你最关注的是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(6, 1)">学习新技能，提升专业能力</div>
+                <div class="option" onclick="selectOption(6, 2)">放松心态，保持平稳情绪</div>
+                <div class="option" onclick="selectOption(6, 3)">复盘工作，排查遗漏隐患</div>
+            </div>
+        </div>
+
+        <div id="q7" class="question-card">
+            <div class="question-number">第 8 题 / 共 15 题 · 能力特质</div>
+            <h3 class="question-title">遇到复杂燃气问题，你会？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(7, 1)">钻研到底，一定要找到根源</div>
+                <div class="option" onclick="selectOption(7, 2)">协调配合，团队协作解决</div>
+                <div class="option" onclick="selectOption(7, 3)">稳妥处置，按规范保障安全</div>
+            </div>
+        </div>
+
+        <div id="q8" class="question-card">
+            <div class="question-number">第 9 题 / 共 15 题 · 行为特质</div>
+            <h3 class="question-title">你的工作节奏更像？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(8, 1)">步履不停，全程在线奔波</div>
+                <div class="option" onclick="selectOption(8, 2)">静水流深，幕后默默坚守</div>
+                <div class="option" onclick="selectOption(8, 3)">昼夜颠倒，随时应急出动</div>
+            </div>
+        </div>
+
+        <div id="q9" class="question-card">
+            <div class="question-number">第 10 题 / 共 15 题 · 心态特质</div>
+            <h3 class="question-title">面对工作压力，你的解压方式是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(9, 1)">自嘲调侃，轻松化解焦虑</div>
+                <div class="option" onclick="selectOption(9, 2)">专注做事，用行动缓解压力</div>
+                <div class="option" onclick="selectOption(9, 3)">放平心态，顺其自然不内耗</div>
+            </div>
+        </div>
+
+        <div id="q10" class="question-card">
+            <div class="question-number">第 11 题 / 共 15 题 · 人际特质</div>
+            <h3 class="question-title">你在团队中扮演的角色是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(10, 1)">冲锋在前，主动解决难题</div>
+                <div class="option" onclick="selectOption(10, 2)">稳定后方，保障基础运行</div>
+                <div class="option" onclick="selectOption(10, 3)">暖心沟通，协调各方关系</div>
+            </div>
+        </div>
+
+        <div id="q11" class="question-card">
+            <div class="question-number">第 12 题 / 共 15 题 · 态度特质</div>
+            <h3 class="question-title">对于工作细节，你会？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(11, 1)">严格把控，不放过任何隐患</div>
+                <div class="option" onclick="selectOption(11, 2)">认真对待，按标准完成到位</div>
+                <div class="option" onclick="selectOption(11, 3)">从容处理，兼顾效率与质量</div>
+            </div>
+        </div>
+
+        <div id="q12" class="question-card">
+            <div class="question-number">第 13 题 / 共 15 题 · 自我认同</div>
+            <h3 class="question-title">别人提到燃气人，你希望自己是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(12, 1)">行走的管线地图，专业靠谱</div>
+                <div class="option" onclick="selectOption(12, 2)">深夜的安全卫士，默默守护</div>
+                <div class="option" onclick="selectOption(12, 3)">幕后的坚实后盾，不可或缺</div>
+            </div>
+        </div>
+
+        <div id="q13" class="question-card">
+            <div class="question-number">第 14 题 / 共 15 题 · 价值认同</div>
+            <h3 class="question-title">工作中最让你有成就感的是？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(13, 1)">排查隐患，守护用户安全</div>
+                <div class="option" onclick="selectOption(13, 2)">默默付出，保障燃气稳定供应</div>
+                <div class="option" onclick="selectOption(13, 3)">高效服务，获得用户认可</div>
+            </div>
+        </div>
+
+        <div id="q14" class="question-card">
+            <div class="question-number">第 15 题 / 共 15 题 · 标签特质</div>
+            <h3 class="question-title">如果给你的工作贴一个标签，你会选？</h3>
+            <div class="options">
+                <div class="option" onclick="selectOption(14, 1)">专业硬核，问题终结者</div>
+                <div class="option" onclick="selectOption(14, 2)">温暖耐心，用户的贴心人</div>
+                <div class="option" onclick="selectOption(14, 3)">可靠稳重，团队的定海神针</div>
+            </div>
+        </div>
+
+        <div class="result-card" id="result">
+            <div class="result-icon" id="resultIcon"></div>
+            <h2 class="result-title" id="resultTitle"></h2>
+            <p class="result-score" id="resultScore"></p>
+            <p class="result-desc" id="resultDesc"></p>
+            <button class="btn" onclick="restart()">重新测试</button>
+        </div>
+
+        <div class="footer"><p>守护城市烟火气，致敬每一位燃气人</p></div>
     </div>
 
     <script>
-        let count = 0;
+        var currentQuestion = 0;
+        var answers = [];
+        var totalQuestions = 15;
 
-        function incrementCounter() {
-            count++;
-            document.getElementById('counter').textContent = count;
+        function updateProgress() {
+            var progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progress').style.width = progress + '%';
         }
+
+        function selectOption(questionIndex, score) {
+            answers[questionIndex] = score;
+
+            var qCard = document.getElementById('q' + questionIndex);
+            var options = qCard.getElementsByClassName('option');
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove('selected');
+            }
+            options[score - 1].classList.add('selected');
+
+            setTimeout(function() {
+                if (currentQuestion < totalQuestions - 1) {
+                    document.getElementById('q' + currentQuestion).classList.remove('active');
+                    currentQuestion++;
+                    document.getElementById('q' + currentQuestion).classList.add('active');
+                    updateProgress();
+                } else {
+                    showResult();
+                }
+            }, 300);
+        }
+
+        function showResult() {
+            var totalScore = 0;
+            for (var i = 0; i < answers.length; i++) {
+                totalScore += answers[i];
+            }
+
+            document.getElementById('q' + currentQuestion).classList.remove('active');
+
+            var result = getResult(totalScore);
+
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultScore').textContent = '总分：' + totalScore + ' 分';
+            document.getElementById('resultDesc').textContent = result.desc;
+            document.getElementById('result').classList.add('active');
+            document.getElementById('progress').style.width = '100%';
+        }
+
+        function getResult(score) {
+            if (score >= 15 && score <= 19) {
+                return { icon: "\u{1F6B6}", title: "【巡线者WALK-ER】", desc: "你是城市里的管道活地图，辖区每一段管线的走向、每一处阀门的位置都刻在心里。隐患不除绝不收工，用户的安全永远是你最优先的事，是行走在街巷里的燃气安全卫士。" };
+            } else if (score >= 20 && score <= 24) {
+                return { icon: "\u{1F319}", title: "【守夜者NIGHT-R】", desc: "你习惯了城市的凌晨四点，调压箱的嗡鸣是你的背景音。你很少出现在用户面前，却默默扛下了大部分应急值守与保障工作，用一整夜的坚守，换来千家万户的平稳供气。" };
+            } else if (score >= 25 && score <= 29) {
+                return { icon: "\u{1F50D}", title: "【安检侠CHECK-R】", desc: "你是用户厨房的常客，软管老化、灶具漏气这些隐患，你总能一眼揪出。你擅长用耐心和专业化解用户的顾虑，用细致入微的检查，筑牢每一户的燃气安全防线。" };
+            } else if (score >= 30 && score <= 34) {
+                return { icon: "\u{1F60C}", title: "【佛系人OK-ER】", desc: "你心态超稳，用户的不解、临时的加班、突发的故障，都能被你轻松接住。不卷不躺，不卑不亢，始终把安全放在第一位，是团队里的情绪稳定器。" };
+            } else if (score >= 35 && score <= 39) {
+                return { icon: "\u{1F4AA}", title: "【卷王ROLL-ER】", desc: "你对专业有着近乎执着的追求，新的操作规范、新的设备技术，你总是第一个学、第一个试。隐患不处理睡不着，标准不到位不罢休，是团队里的技术标杆。" };
+            } else {
+                return { icon: "\u{1F47B}", title: "【隐形人GHOST-R】", desc: "你很少出现在镜头前，也很少被用户直接感谢，但调压站、调度室、维修间里，永远有你的身影。你是燃气供应链条上不可或缺的一环，用无声的付出，撑起了城市的烟火气。" };
+            }
+        }
+
+        function restart() {
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('result').classList.remove('active');
+            for (var i = 0; i < totalQuestions; i++) {
+                var qCard = document.getElementById('q' + i);
+                qCard.classList.remove('active');
+                var options = qCard.getElementsByClassName('option');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].classList.remove('selected');
+                }
+            }
+            document.getElementById('q0').classList.add('active');
+            updateProgress();
+        }
+
+        updateProgress();
     </script>
 </body>
 </html>
